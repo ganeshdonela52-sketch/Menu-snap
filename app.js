@@ -590,6 +590,33 @@ function openCategory(id) {
   );
 }
 
+
+async function addCategory() {
+  const name = $('#new-category').value.trim();
+
+  if (!name) {
+    toast('Enter a category name.');
+    return;
+  }
+
+  const { error } = await sb
+    .from('ms_categories')
+    .insert({
+      restaurant_id: restaurant.id,
+      name: name,
+      sort_order: categories.length
+    });
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  await loadMenuData();
+  renderDashboard();
+  toast('Category added successfully.');
+}
+
 async function addItem() {
   const name = $('#item-name').value.trim();
   const price = Number($('#item-price').value);
